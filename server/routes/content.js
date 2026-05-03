@@ -69,7 +69,8 @@ router.put('/social', protect, (req, res) => {
 router.post('/hero/photo', protect, upload.single('photo'), (req, res) => {
   if (!req.file) return res.status(400).json({ message: 'No image file uploaded.' });
   const content = store.getContent();
-  content.hero.photo = `/uploads/${req.file.filename}`;
+  const base = process.env.BACKEND_URL || '';
+  content.hero.photo = `${base}/uploads/${req.file.filename}`;
   const saved = store.saveContent(content);
   res.json({ photo: content.hero.photo, content: saved });
 });
@@ -77,7 +78,8 @@ router.post('/hero/photo', protect, upload.single('photo'), (req, res) => {
 router.post('/favicon', protect, upload.single('favicon'), (req, res) => {
   if (!req.file) return res.status(400).json({ message: 'No file uploaded.' });
   const content = store.getContent();
-  content.favicon = `/uploads/${req.file.filename}`;
+  const base = process.env.BACKEND_URL || '';
+  content.favicon = `${base}/uploads/${req.file.filename}`;
   const saved = store.saveContent(content);
   res.json({ favicon: content.favicon, content: saved });
 });

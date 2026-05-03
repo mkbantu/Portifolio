@@ -42,7 +42,7 @@ router.post('/', protect, upload.single('image'), (req, res) => {
     description: description || '',
     detailedDescription: detailedDescription || '',
     techStack: techStack ? techStack.split(',').map(t => t.trim()).filter(Boolean) : [],
-    image: req.file ? `/uploads/${req.file.filename}` : '',
+    image: req.file ? `${process.env.BACKEND_URL || ''}/uploads/${req.file.filename}` : '',
     screenshots: [],
     liveUrl: liveUrl || '',
     githubUrl: githubUrl || '',
@@ -75,7 +75,7 @@ router.put('/:id', protect, upload.single('image'), (req, res) => {
   if (challenges !== undefined) p.challenges = challenges;
   if (outcomes !== undefined) p.outcomes = outcomes;
   if (duration !== undefined) p.duration = duration;
-  if (req.file) p.image = `/uploads/${req.file.filename}`;
+  if (req.file) p.image = `${process.env.BACKEND_URL || ''}/uploads/${req.file.filename}`;
   if (!p.screenshots) p.screenshots = [];
   store.saveProjects(projects);
   res.json(p);
@@ -87,7 +87,7 @@ router.post('/:id/screenshots', protect, upload.single('screenshot'), (req, res)
   if (idx === -1) return res.status(404).json({ message: 'Project not found.' });
   if (!req.file) return res.status(400).json({ message: 'No file uploaded.' });
   if (!projects[idx].screenshots) projects[idx].screenshots = [];
-  projects[idx].screenshots.push(`/uploads/${req.file.filename}`);
+  projects[idx].screenshots.push(`${process.env.BACKEND_URL || ''}/uploads/${req.file.filename}`);
   store.saveProjects(projects);
   res.json(projects[idx]);
 });

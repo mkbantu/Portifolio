@@ -45,7 +45,7 @@ router.post('/', protect, upload.single('logo'), (req, res) => {
     duration: duration || '',
     location: location || '',
     current: current === 'true' || current === true,
-    logo: req.file ? `/uploads/${req.file.filename}` : '',
+    logo: req.file ? `${process.env.BACKEND_URL || ''}/uploads/${req.file.filename}` : '',
     description: description || '',
     detailedDescription: detailedDescription || '',
     skills: skills ? skills.split(',').map(s => s.trim()).filter(Boolean) : [],
@@ -75,7 +75,7 @@ router.put('/:id', protect, upload.single('logo'), (req, res) => {
   if (skills !== undefined) e.skills = skills.split(',').map(s => s.trim()).filter(Boolean);
   if (highlights !== undefined) e.highlights = highlights.split('\n').map(h => h.trim()).filter(Boolean);
   if (order !== undefined) e.order = parseInt(order) || 0;
-  if (req.file) e.logo = `/uploads/${req.file.filename}`;
+  if (req.file) e.logo = `${process.env.BACKEND_URL || ''}/uploads/${req.file.filename}`;
   store.saveExperiences(exps);
   res.json(e);
 });
