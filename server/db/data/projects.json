@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "1",
+    "title": "Furaha Shop",
+    "description": "A modern e-commerce platform for Kitenge fashion wear built with React and Tailwind CSS. Features WhatsApp-based checkout, product catalog, and responsive design for Rwandan market.",
+    "techStack": [
+      "React",
+      "Tailwind CSS",
+      "Vercel",
+      "WhatsApp Checkout"
+    ],
+    "image": "",
+    "liveUrl": "https://kitenge-fashion.vercel.app",
+    "githubUrl": "https://github.com/mkbantu",
+    "featured": true,
+    "order": 1
+  },
+  {
+    "_id": "2",
+    "title": "C++ Internship Projects",
+    "description": "A collection of C++ projects developed during internship at Codveda Technology. Includes data structures, algorithm challenges, and system utilities.",
+    "techStack": [
+      "C++",
+      "Codveda Technology"
+    ],
+    "image": "",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/mkbantu",
+    "featured": false,
+    "order": 2
+  }
+]
