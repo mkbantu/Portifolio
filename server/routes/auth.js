@@ -21,8 +21,6 @@ function checkPassword(input) {
 router.post('/login', (req, res) => {
   const { password } = req.body;
   if (!password) return res.status(400).json({ message: 'Password is required.' });
-  const settings = store.getSettings();
-  console.log('[login] hasHash:', !!settings.passwordHash, '| envPass:', process.env.ADMIN_PASSWORD, '| input:', password);
   if (!checkPassword(password)) return res.status(401).json({ message: 'Invalid password.' });
 
   const token = jwt.sign({ admin: true }, process.env.JWT_SECRET, { expiresIn: '7d' });
