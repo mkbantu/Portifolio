@@ -7,6 +7,7 @@ import {
   FolderIcon,
   EnvelopeIcon,
   BriefcaseIcon,
+  Cog6ToothIcon,
   ArrowRightOnRectangleIcon,
   Bars3Icon,
   XMarkIcon
@@ -20,6 +21,7 @@ import SkillsEditor from './sections/SkillsEditor';
 import ProjectsEditor from './sections/ProjectsEditor';
 import ExperienceEditor from './sections/ExperienceEditor';
 import MessagesView from './sections/MessagesView';
+import SettingsEditor from './sections/SettingsEditor';
 
 const navItems = [
   { key: 'overview', label: 'Overview', icon: HomeIcon },
@@ -28,7 +30,8 @@ const navItems = [
   { key: 'experience', label: 'Experience', icon: BriefcaseIcon },
   { key: 'skills', label: 'Skills', icon: CodeBracketIcon },
   { key: 'projects', label: 'Projects', icon: FolderIcon },
-  { key: 'messages', label: 'Messages', icon: EnvelopeIcon }
+  { key: 'messages', label: 'Messages', icon: EnvelopeIcon },
+  { key: 'settings', label: 'Settings', icon: Cog6ToothIcon }
 ];
 
 function StatCard({ label, value, color }) {
@@ -153,6 +156,8 @@ export default function AdminDashboard() {
         );
       case 'messages':
         return <MessagesView />;
+      case 'settings':
+        return <SettingsEditor />;
       default:
         return null;
     }

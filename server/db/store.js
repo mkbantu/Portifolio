@@ -8,7 +8,8 @@ const files = {
   content: path.join(DATA_DIR, 'content.json'),
   projects: path.join(DATA_DIR, 'projects.json'),
   messages: path.join(DATA_DIR, 'messages.json'),
-  experiences: path.join(DATA_DIR, 'experiences.json')
+  experiences: path.join(DATA_DIR, 'experiences.json'),
+  settings: path.join(DATA_DIR, 'settings.json')
 };
 
 const defaultContent = {
@@ -146,6 +147,9 @@ function getExperiences() {
 }
 function saveExperiences(data) { write('experiences', data); return data; }
 
+function getSettings() { return read('settings') || {}; }
+function saveSettings(data) { write('settings', data); return data; }
+
 function newId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
@@ -155,5 +159,6 @@ module.exports = {
   getProjects, saveProjects,
   getMessages, saveMessages,
   getExperiences, saveExperiences,
+  getSettings, saveSettings,
   newId
 };
