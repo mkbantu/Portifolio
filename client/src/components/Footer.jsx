@@ -71,7 +71,8 @@ export default function Footer({ social }) {
 
           {/* Right */}
           <p className="text-gray-600 text-sm text-center md:text-right">
-            &copy; {currentYear} Mukundabantu Mohammed. All rights reserved.
+            &copy; {currentYear} Mukundabantu Mohammed. All rights reserved.{' '}
+            <a href="/admin" className="hover:text-gray-400 transition-colors duration-200">Admin</a>
           </p>
         </div>
       </div>
