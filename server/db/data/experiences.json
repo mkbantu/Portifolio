@@ -1,0 +1,28 @@
+[
+  {
+    "_id": "exp1",
+    "company": "Codveda Technology",
+    "role": "C++ Developer Intern",
+    "type": "Internship",
+    "duration": "Jan 2024 - Mar 2024",
+    "location": "Remote",
+    "current": false,
+    "logo": "",
+    "description": "Developed multiple C++ projects covering data structures, algorithms, and system design.",
+    "detailedDescription": "As a C++ intern at Codveda Technology, I worked on building foundational programming projects that deepened my understanding of systems programming. I implemented data structures from scratch, built small utility applications, and practiced object-oriented design principles in C++.",
+    "skills": [
+      "C++",
+      "Data Structures",
+      "Algorithms",
+      "OOP"
+    ],
+    "highlights": [
+      "Built a school management system with file-based storage",
+      "Implemented core data structures: linked lists, stacks, queues, trees",
+      "Developed a file system simulator",
+      "Created interactive games using C++ console"
+    ],
+    "order": 1,
+    "createdAt": "2026-05-03T13:02:47.029Z"
+  }
+]

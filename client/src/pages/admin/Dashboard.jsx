@@ -6,6 +6,7 @@ import {
   CodeBracketIcon,
   FolderIcon,
   EnvelopeIcon,
+  BriefcaseIcon,
   ArrowRightOnRectangleIcon,
   Bars3Icon,
   XMarkIcon
@@ -17,12 +18,14 @@ import HeroEditor from './sections/HeroEditor';
 import AboutEditor from './sections/AboutEditor';
 import SkillsEditor from './sections/SkillsEditor';
 import ProjectsEditor from './sections/ProjectsEditor';
+import ExperienceEditor from './sections/ExperienceEditor';
 import MessagesView from './sections/MessagesView';
 
 const navItems = [
   { key: 'overview', label: 'Overview', icon: HomeIcon },
   { key: 'hero', label: 'Hero', icon: UserIcon },
   { key: 'about', label: 'About', icon: UserIcon },
+  { key: 'experience', label: 'Experience', icon: BriefcaseIcon },
   { key: 'skills', label: 'Skills', icon: CodeBracketIcon },
   { key: 'projects', label: 'Projects', icon: FolderIcon },
   { key: 'messages', label: 'Messages', icon: EnvelopeIcon }
@@ -132,6 +135,8 @@ export default function AdminDashboard() {
             onUpdate={(updated) => setContent(updated)}
           />
         );
+      case 'experience':
+        return <ExperienceEditor />;
       case 'skills':
         return (
           <SkillsEditor
