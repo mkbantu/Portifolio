@@ -55,14 +55,11 @@ router.put('/skills', protect, (req, res) => {
 });
 
 router.put('/social', protect, (req, res) => {
+  if (!Array.isArray(req.body.links)) {
+    return res.status(400).json({ message: 'links must be an array.' });
+  }
   const content = store.getContent();
-  const { github, linkedin, instagram, youtube, whatsapp, email } = req.body;
-  if (github !== undefined) content.social.github = github;
-  if (linkedin !== undefined) content.social.linkedin = linkedin;
-  if (instagram !== undefined) content.social.instagram = instagram;
-  if (youtube !== undefined) content.social.youtube = youtube;
-  if (whatsapp !== undefined) content.social.whatsapp = whatsapp;
-  if (email !== undefined) content.social.email = email;
+  content.social = req.body.links.filter(l => l.platform && l.url);
   res.json(store.saveContent(content));
 });
 

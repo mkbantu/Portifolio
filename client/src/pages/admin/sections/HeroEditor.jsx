@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PhotoIcon } from '@heroicons/react/24/outline';
+import { PhotoIcon, PlusIcon, TrashIcon } from '@heroicons/react/24/outline';
 import toast from 'react-hot-toast';
 import api from '../../../api/axios';
 
@@ -20,14 +20,12 @@ export default function HeroEditor({ content, onUpdate }) {
     subTagline: content?.hero?.subTagline || '',
     resumeUrl: content?.hero?.resumeUrl || ''
   });
-  const [socialForm, setSocialForm] = useState({
-    github: content?.social?.github || '',
-    linkedin: content?.social?.linkedin || '',
-    instagram: content?.social?.instagram || '',
-    youtube: content?.social?.youtube || '',
-    whatsapp: content?.social?.whatsapp || '',
-    email: content?.social?.email || ''
-  });
+  const normalizeSocial = (social) => {
+    if (!social) return [];
+    if (Array.isArray(social)) return social.map(l => ({ ...l }));
+    return Object.entries(social).filter(([, v]) => v).map(([platform, url]) => ({ platform, url }));
+  };
+  const [links, setLinks] = useState(normalizeSocial(content?.social));
   const [photoFile, setPhotoFile] = useState(null);
   const [photoPreview, setPhotoPreview] = useState(content?.hero?.photo || '');
   const [faviconFile, setFaviconFile] = useState(null);
@@ -40,9 +38,10 @@ export default function HeroEditor({ content, onUpdate }) {
     setHeroForm({ ...heroForm, [e.target.name]: e.target.value });
   };
 
-  const handleSocialChange = (e) => {
-    setSocialForm({ ...socialForm, [e.target.name]: e.target.value });
-  };
+  const addLink = () => setLinks(prev => [...prev, { platform: '', url: '' }]);
+  const removeLink = (i) => setLinks(prev => prev.filter((_, idx) => idx !== i));
+  const updateLink = (i, field, value) =>
+    setLinks(prev => prev.map((l, idx) => idx === i ? { ...l, [field]: value } : l));
 
   const handlePhotoChange = (e) => {
     const file = e.target.files[0];
@@ -118,7 +117,7 @@ export default function HeroEditor({ content, onUpdate }) {
   const handleSaveSocial = async () => {
     setSaving(true);
     try {
-      const res = await api.put('/content/social', socialForm);
+      const res = await api.put('/content/social', { links });
       toast.success('Social links saved!');
       if (onUpdate) onUpdate(res.data);
     } catch (err) {
@@ -248,35 +247,61 @@ export default function HeroEditor({ content, onUpdate }) {
 
       {/* Social Links */}
       <div className="bg-dark-card border border-dark-border rounded-xl p-6">
-        <h3 className="text-lg font-semibold text-white mb-4">Social Links</h3>
-        <div className="space-y-4">
-          {[
-            { key: 'github', label: 'GitHub URL' },
-            { key: 'linkedin', label: 'LinkedIn URL' },
-            { key: 'instagram', label: 'Instagram URL' },
-            { key: 'youtube', label: 'YouTube URL' },
-            { key: 'whatsapp', label: 'WhatsApp Number' },
-            { key: 'email', label: 'Email Address' }
-          ].map(({ key, label }) => (
-            <div key={key}>
-              <label className="block text-sm font-medium text-gray-400 mb-1.5">{label}</label>
-              <input
-                type="text"
-                name={key}
-                value={socialForm[key]}
-                onChange={handleSocialChange}
-                className="input-field"
-              />
-            </div>
-          ))}
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h3 className="text-lg font-semibold text-white">Social Links</h3>
+            <p className="text-gray-500 text-xs mt-0.5">
+              Supported icons: github, linkedin, instagram, youtube, whatsapp, twitter, facebook, tiktok, telegram, email
+            </p>
+          </div>
           <button
-            onClick={handleSaveSocial}
-            disabled={saving}
-            className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+            type="button"
+            onClick={addLink}
+            className="flex items-center gap-1.5 text-sm text-blue hover:text-blue-light transition-colors font-medium"
           >
-            {saving ? 'Saving...' : 'Save Social Links'}
+            <PlusIcon className="w-4 h-4" />
+            Add Link
           </button>
         </div>
+
+        <div className="space-y-3">
+          {links.length === 0 && (
+            <p className="text-gray-600 text-sm text-center py-4">No social links yet. Click "Add Link" to add one.</p>
+          )}
+          {links.map((link, i) => (
+            <div key={i} className="flex items-center gap-2">
+              <input
+                type="text"
+                value={link.platform}
+                onChange={e => updateLink(i, 'platform', e.target.value.toLowerCase().trim())}
+                placeholder="platform"
+                className="input-field w-32 flex-shrink-0 text-sm"
+              />
+              <input
+                type="text"
+                value={link.url}
+                onChange={e => updateLink(i, 'url', e.target.value)}
+                placeholder="https://..."
+                className="input-field flex-1 text-sm"
+              />
+              <button
+                type="button"
+                onClick={() => removeLink(i)}
+                className="text-gray-500 hover:text-red-400 transition-colors p-1 flex-shrink-0"
+              >
+                <TrashIcon className="w-4 h-4" />
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <button
+          onClick={handleSaveSocial}
+          disabled={saving}
+          className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed mt-5"
+        >
+          {saving ? 'Saving...' : 'Save Social Links'}
+        </button>
       </div>
     </div>
   );

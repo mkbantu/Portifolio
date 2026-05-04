@@ -43,14 +43,14 @@ const defaultContent = {
     { name: 'GitHub', level: 'Intermediate', category: 'Tools' },
     { name: 'Vercel', level: 'Intermediate', category: 'Tools' }
   ],
-  social: {
-    github: 'https://github.com/mkbantu',
-    linkedin: 'https://linkedin.com/in/mukundabantu-mohammed-186aa8295',
-    instagram: 'https://instagram.com/____mk_bantu____',
-    youtube: 'https://youtube.com/@Mukundabantu2023',
-    whatsapp: '+250793201162',
-    email: 'mkbantu56@gmail.com'
-  }
+  social: [
+    { platform: 'github', url: 'https://github.com/mkbantu' },
+    { platform: 'linkedin', url: 'https://linkedin.com/in/mukundabantu-mohammed-186aa8295' },
+    { platform: 'instagram', url: 'https://instagram.com/____mk_bantu____' },
+    { platform: 'youtube', url: 'https://youtube.com/@Mukundabantu2023' },
+    { platform: 'whatsapp', url: 'https://wa.me/250793201162' },
+    { platform: 'email', url: 'mailto:mkbantu56@gmail.com' }
+  ]
 };
 
 const defaultProjects = [
@@ -126,6 +126,21 @@ function write(key, data) {
 function getContent() {
   const data = read('content');
   if (!data) { write('content', defaultContent); return defaultContent; }
+  // Migrate old social object format to array
+  if (data.social && !Array.isArray(data.social)) {
+    data.social = Object.entries(data.social)
+      .filter(([, v]) => v)
+      .map(([platform, value]) => {
+        let url = value;
+        if (platform === 'whatsapp' && !value.startsWith('http')) {
+          url = `https://wa.me/${value.replace(/\D/g, '')}`;
+        } else if (platform === 'email' && !value.startsWith('mailto:')) {
+          url = `mailto:${value}`;
+        }
+        return { platform, url };
+      });
+    write('content', data);
+  }
   return data;
 }
 function saveContent(data) { write('content', data); return data; }
