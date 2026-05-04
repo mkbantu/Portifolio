@@ -74,7 +74,7 @@ export default function Navbar() {
             className="flex items-center gap-2 flex-shrink-0"
           >
             {favicon ? (
-              <img src={favicon} alt="logo" className="w-8 h-8 object-contain rounded" />
+              <img src={favicon} alt="logo" className="w-10 h-10 object-contain rounded" />
             ) : (
               <span className="text-2xl font-bold text-blue hover:text-blue-light transition-colors duration-200">MK</span>
             )}
