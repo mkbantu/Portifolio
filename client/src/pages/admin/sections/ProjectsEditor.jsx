@@ -70,14 +70,10 @@ function ProjectForm({ initial, onClose, onSaved, editing }) {
 
       let res;
       if (editing) {
-        res = await api.put(`/projects/${initial._id}`, formData, {
-          headers: { 'Content-Type': 'multipart/form-data' }
-        });
+        res = await api.put(`/projects/${initial._id}`, formData);
         toast.success('Project updated!');
       } else {
-        res = await api.post('/projects', formData, {
-          headers: { 'Content-Type': 'multipart/form-data' }
-        });
+        res = await api.post('/projects', formData);
         toast.success('Project created!');
       }
       onSaved(res.data);

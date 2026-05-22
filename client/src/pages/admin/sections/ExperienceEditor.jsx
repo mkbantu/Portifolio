@@ -40,10 +40,10 @@ function ExpForm({ initial, editing, onClose, onSaved }) {
       if (logoFile) fd.append('logo', logoFile);
       let res;
       if (editing) {
-        res = await api.put(`/experiences/${initial._id}`, fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+        res = await api.put(`/experiences/${initial._id}`, fd);
         toast.success('Experience updated!');
       } else {
-        res = await api.post('/experiences', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+        res = await api.post('/experiences', fd);
         toast.success('Experience added!');
       }
       onSaved(res.data);

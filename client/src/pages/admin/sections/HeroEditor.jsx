@@ -65,9 +65,7 @@ export default function HeroEditor({ content, onUpdate }) {
     try {
       const formData = new FormData();
       formData.append('favicon', faviconFile);
-      const res = await api.post('/content/favicon', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      });
+      const res = await api.post('/content/favicon', formData);
       applyFavicon(res.data.favicon);
       toast.success('Favicon updated!');
       setFaviconFile(null);
@@ -88,9 +86,7 @@ export default function HeroEditor({ content, onUpdate }) {
     try {
       const formData = new FormData();
       formData.append('photo', photoFile);
-      const res = await api.post('/content/hero/photo', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      });
+      const res = await api.post('/content/hero/photo', formData);
       toast.success('Photo uploaded successfully!');
       setPhotoFile(null);
       if (onUpdate) onUpdate(res.data.content);
