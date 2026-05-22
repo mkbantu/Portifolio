@@ -71,7 +71,7 @@ export default function Navbar() {
       scrolled ? 'bg-dark/90 backdrop-blur-md shadow-lg border-b border-dark-border' : 'bg-transparent'
     }`}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center h-16">
+        <div className="flex items-center h-20">
 
           {/* Logo — left */}
           <a
@@ -80,7 +80,7 @@ export default function Navbar() {
             className="flex items-center gap-2 flex-shrink-0"
           >
             {favicon ? (
-              <img src={favicon} alt="logo" className="w-10 h-10 object-contain rounded" />
+              <img src={favicon} alt="logo" className="w-16 h-16 object-contain rounded-full" />
             ) : (
               <span className="text-2xl font-bold text-blue hover:text-blue-light transition-colors duration-200">MK</span>
             )}
