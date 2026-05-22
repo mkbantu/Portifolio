@@ -9,7 +9,9 @@
       "Bash(node --check models/Project.js)",
       "Bash(node --check models/Message.js)",
       "Bash(xargs sed *)",
-      "WebFetch(domain:www.ielyssa.com)"
+      "WebFetch(domain:www.ielyssa.com)",
+      "Bash(netstat -ano)",
+      "Bash(findstr \":5000 :5173\")"
     ]
   }
 }

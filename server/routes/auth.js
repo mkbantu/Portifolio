@@ -3,48 +3,49 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const { protect } = require('../middleware/auth');
-const store = require('../db/store');
+const Settings = require('../models/Settings');
 
 function hash(password) {
   return crypto.createHash('sha256').update(password).digest('hex');
 }
 
-function checkPassword(input) {
-  const settings = store.getSettings();
-  if (settings.passwordHash) {
+async function checkPassword(input) {
+  const settings = await Settings.findOne();
+  if (settings?.passwordHash) {
     return hash(input) === settings.passwordHash;
   }
   return input === process.env.ADMIN_PASSWORD;
 }
 
-// POST /api/auth/login
-router.post('/login', (req, res) => {
-  const { password } = req.body;
-  if (!password) return res.status(400).json({ message: 'Password is required.' });
-  if (!checkPassword(password)) return res.status(401).json({ message: 'Invalid password.' });
-
-  const token = jwt.sign({ admin: true }, process.env.JWT_SECRET, { expiresIn: '7d' });
-  return res.json({ token });
+router.post('/login', async (req, res) => {
+  try {
+    const { password } = req.body;
+    if (!password) return res.status(400).json({ message: 'Password is required.' });
+    if (!(await checkPassword(password))) return res.status(401).json({ message: 'Invalid password.' });
+    const token = jwt.sign({ admin: true }, process.env.JWT_SECRET, { expiresIn: '7d' });
+    res.json({ token });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error.' });
+  }
 });
 
-// PUT /api/auth/password
-router.put('/password', protect, (req, res) => {
-  const { currentPassword, newPassword } = req.body;
-  if (!currentPassword || !newPassword) {
-    return res.status(400).json({ message: 'Current and new password are required.' });
+router.put('/password', protect, async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ message: 'Current and new password are required.' });
+    }
+    if (newPassword.length < 6) {
+      return res.status(400).json({ message: 'New password must be at least 6 characters.' });
+    }
+    if (!(await checkPassword(currentPassword))) {
+      return res.status(401).json({ message: 'Current password is incorrect.' });
+    }
+    await Settings.findOneAndUpdate({}, { passwordHash: hash(newPassword) }, { upsert: true });
+    res.json({ message: 'Password updated successfully.' });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error.' });
   }
-  if (newPassword.length < 6) {
-    return res.status(400).json({ message: 'New password must be at least 6 characters.' });
-  }
-  if (!checkPassword(currentPassword)) {
-    return res.status(401).json({ message: 'Current password is incorrect.' });
-  }
-
-  const settings = store.getSettings();
-  settings.passwordHash = hash(newPassword);
-  store.saveSettings(settings);
-
-  res.json({ message: 'Password updated successfully.' });
 });
 
 module.exports = router;

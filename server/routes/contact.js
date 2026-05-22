@@ -1,46 +1,48 @@
 const express = require('express');
 const router = express.Router();
 const { protect } = require('../middleware/auth');
-const store = require('../db/store');
+const Message = require('../models/Message');
 
-router.post('/', (req, res) => {
-  const { name, email, subject, message } = req.body;
-  if (!name || !email || !message) {
-    return res.status(400).json({ message: 'Name, email, and message are required.' });
+router.post('/', async (req, res) => {
+  try {
+    const { name, email, subject, message } = req.body;
+    if (!name || !email || !message) {
+      return res.status(400).json({ message: 'Name, email, and message are required.' });
+    }
+    await Message.create({ name, email, subject: subject || '', message });
+    res.status(201).json({ message: 'Message sent successfully!' });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error.' });
   }
-  const messages = store.getMessages();
-  const newMsg = {
-    _id: store.newId(),
-    name, email,
-    subject: subject || '',
-    message,
-    read: false,
-    createdAt: new Date().toISOString()
-  };
-  messages.unshift(newMsg);
-  store.saveMessages(messages);
-  res.status(201).json({ message: 'Message sent successfully!' });
 });
 
-router.get('/', protect, (req, res) => {
-  res.json(store.getMessages());
+router.get('/', protect, async (req, res) => {
+  try {
+    const messages = await Message.find().sort({ createdAt: -1 });
+    res.json(messages);
+  } catch (err) {
+    res.status(500).json({ message: 'Server error.' });
+  }
 });
 
-router.put('/:id/read', protect, (req, res) => {
-  const messages = store.getMessages();
-  const msg = messages.find(m => m._id === req.params.id);
-  if (!msg) return res.status(404).json({ message: 'Message not found.' });
-  msg.read = true;
-  store.saveMessages(messages);
-  res.json(msg);
+router.put('/:id/read', protect, async (req, res) => {
+  try {
+    const msg = await Message.findByIdAndUpdate(req.params.id, { read: true }, { new: true });
+    if (!msg) return res.status(404).json({ message: 'Message not found.' });
+    res.json(msg);
+  } catch (err) {
+    res.status(500).json({ message: 'Server error.' });
+  }
 });
 
-router.delete('/:id', protect, (req, res) => {
-  const messages = store.getMessages();
-  const filtered = messages.filter(m => m._id !== req.params.id);
-  if (filtered.length === messages.length) return res.status(404).json({ message: 'Message not found.' });
-  store.saveMessages(filtered);
-  res.json({ message: 'Message deleted.' });
+router.delete('/:id', protect, async (req, res) => {
+  try {
+    const msg = await Message.findByIdAndDelete(req.params.id);
+    if (!msg) return res.status(404).json({ message: 'Message not found.' });
+    res.json({ message: 'Message deleted.' });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error.' });
+  }
 });
 
 module.exports = router;

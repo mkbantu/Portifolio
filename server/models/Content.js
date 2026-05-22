@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
 const contentSchema = new mongoose.Schema({
+  favicon: { type: String, default: '' },
   hero: {
     name: { type: String, default: 'Mukundabantu Mohammed' },
     tagline: { type: String, default: 'Computer Engineering Student | IoT & Full-Stack Developer' },
@@ -9,28 +10,12 @@ const contentSchema = new mongoose.Schema({
     resumeUrl: { type: String, default: '' }
   },
   about: {
-    bio: {
-      type: String,
-      default: 'Computer Engineering student at the University of Rwanda, passionate about IoT and software development. Currently mastering C++ and embedded systems while building full-stack web applications.'
-    },
+    bio: { type: String, default: 'Computer Engineering student at the University of Rwanda, passionate about IoT and software development.' },
     education: { type: String, default: 'Computer Engineering — University of Rwanda, Gikondo Campus' },
     location: { type: String, default: 'Kigali, Rwanda' }
   },
-  skills: [
-    {
-      name: { type: String },
-      level: { type: String }, // Beginner / Intermediate / Advanced
-      category: { type: String } // Frontend / Backend / Embedded / Tools
-    }
-  ],
-  social: {
-    github: { type: String, default: 'https://github.com/mkbantu' },
-    linkedin: { type: String, default: 'https://linkedin.com/in/mukundabantu-mohammed-186aa8295' },
-    instagram: { type: String, default: 'https://instagram.com/____mk_bantu____' },
-    youtube: { type: String, default: 'https://youtube.com/@Mukundabantu2023' },
-    whatsapp: { type: String, default: '+250793201162' },
-    email: { type: String, default: 'mkbantu56@gmail.com' }
-  }
+  skills: [{ name: String, level: String, category: String }],
+  social: [{ platform: String, url: String }]
 });
 
 module.exports = mongoose.model('Content', contentSchema);
