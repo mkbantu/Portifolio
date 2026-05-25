@@ -1,27 +1,8 @@
 const express = require('express');
 const router = express.Router();
-const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
 const { protect } = require('../middleware/auth');
 const Experience = require('../models/Experience');
-
-const uploadDir = path.join(__dirname, '..', 'uploads');
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
-
-const upload = multer({
-  storage: multer.diskStorage({
-    destination: (req, file, cb) => cb(null, uploadDir),
-    filename: (req, file, cb) => {
-      const unique = Date.now() + '-' + Math.round(Math.random() * 1e9);
-      cb(null, 'exp-' + unique + path.extname(file.originalname));
-    }
-  }),
-  fileFilter: (req, file, cb) => {
-    file.mimetype.startsWith('image/') ? cb(null, true) : cb(new Error('Images only'), false);
-  },
-  limits: { fileSize: 5 * 1024 * 1024 }
-});
+const { upload } = require('../cloudinary');
 
 router.get('/', async (req, res) => {
   try {
@@ -52,7 +33,7 @@ router.post('/', protect, upload.single('logo'), async (req, res) => {
       duration: duration || '',
       location: location || '',
       current: current === 'true' || current === true,
-      logo: req.file ? `${process.env.BACKEND_URL || ''}/uploads/${req.file.filename}` : '',
+      logo: req.file ? req.file.path : '',
       description: description || '',
       detailedDescription: detailedDescription || '',
       skills: skills ? skills.split(',').map(s => s.trim()).filter(Boolean) : [],
@@ -81,7 +62,7 @@ router.put('/:id', protect, upload.single('logo'), async (req, res) => {
     if (skills !== undefined) exp.skills = skills.split(',').map(s => s.trim()).filter(Boolean);
     if (highlights !== undefined) exp.highlights = highlights.split('\n').map(h => h.trim()).filter(Boolean);
     if (order !== undefined) exp.order = parseInt(order) || 0;
-    if (req.file) exp.logo = `${process.env.BACKEND_URL || ''}/uploads/${req.file.filename}`;
+    if (req.file) exp.logo = req.file.path;
     await exp.save();
     res.json(exp);
   } catch (err) {

@@ -1,27 +1,8 @@
 const express = require('express');
 const router = express.Router();
-const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
 const { protect } = require('../middleware/auth');
 const Project = require('../models/Project');
-
-const uploadDir = path.join(__dirname, '..', 'uploads');
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
-
-const upload = multer({
-  storage: multer.diskStorage({
-    destination: (req, file, cb) => cb(null, uploadDir),
-    filename: (req, file, cb) => {
-      const unique = Date.now() + '-' + Math.round(Math.random() * 1e9);
-      cb(null, 'project-' + unique + path.extname(file.originalname));
-    }
-  }),
-  fileFilter: (req, file, cb) => {
-    file.mimetype.startsWith('image/') ? cb(null, true) : cb(new Error('Images only'), false);
-  },
-  limits: { fileSize: 5 * 1024 * 1024 }
-});
+const { upload } = require('../cloudinary');
 
 router.get('/', async (req, res) => {
   try {
@@ -50,7 +31,7 @@ router.post('/', protect, upload.single('image'), async (req, res) => {
       description: description || '',
       detailedDescription: detailedDescription || '',
       techStack: techStack ? techStack.split(',').map(t => t.trim()).filter(Boolean) : [],
-      image: req.file ? `${process.env.BACKEND_URL || ''}/uploads/${req.file.filename}` : '',
+      image: req.file ? req.file.path : '',
       screenshots: [],
       liveUrl: liveUrl || '',
       githubUrl: githubUrl || '',
@@ -82,7 +63,7 @@ router.put('/:id', protect, upload.single('image'), async (req, res) => {
     if (challenges !== undefined) project.challenges = challenges;
     if (outcomes !== undefined) project.outcomes = outcomes;
     if (duration !== undefined) project.duration = duration;
-    if (req.file) project.image = `${process.env.BACKEND_URL || ''}/uploads/${req.file.filename}`;
+    if (req.file) project.image = req.file.path;
     await project.save();
     res.json(project);
   } catch (err) {
@@ -95,7 +76,7 @@ router.post('/:id/screenshots', protect, upload.single('screenshot'), async (req
     const project = await Project.findById(req.params.id);
     if (!project) return res.status(404).json({ message: 'Project not found.' });
     if (!req.file) return res.status(400).json({ message: 'No file uploaded.' });
-    project.screenshots.push(`${process.env.BACKEND_URL || ''}/uploads/${req.file.filename}`);
+    project.screenshots.push(req.file.path);
     await project.save();
     res.json(project);
   } catch (err) {

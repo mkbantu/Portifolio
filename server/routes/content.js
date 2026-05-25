@@ -1,29 +1,8 @@
 const express = require('express');
 const router = express.Router();
-const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
 const { protect } = require('../middleware/auth');
 const Content = require('../models/Content');
-
-const uploadDir = path.join(__dirname, '..', 'uploads');
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadDir),
-  filename: (req, file, cb) => {
-    const unique = Date.now() + '-' + Math.round(Math.random() * 1e9);
-    cb(null, 'photo-' + unique + path.extname(file.originalname));
-  }
-});
-
-const upload = multer({
-  storage,
-  fileFilter: (req, file, cb) => {
-    file.mimetype.startsWith('image/') ? cb(null, true) : cb(new Error('Images only'), false);
-  },
-  limits: { fileSize: 5 * 1024 * 1024 }
-});
+const { upload } = require('../cloudinary');
 
 async function getOrCreateContent() {
   let content = await Content.findOne();
@@ -97,8 +76,7 @@ router.post('/hero/photo', protect, upload.single('photo'), async (req, res) => 
   try {
     if (!req.file) return res.status(400).json({ message: 'No image file uploaded.' });
     const content = await getOrCreateContent();
-    const base = process.env.BACKEND_URL || '';
-    content.hero.photo = `${base}/uploads/${req.file.filename}`;
+    content.hero.photo = req.file.path;
     await content.save();
     res.json({ photo: content.hero.photo, content });
   } catch (err) {
@@ -110,8 +88,7 @@ router.post('/favicon', protect, upload.single('favicon'), async (req, res) => {
   try {
     if (!req.file) return res.status(400).json({ message: 'No file uploaded.' });
     const content = await getOrCreateContent();
-    const base = process.env.BACKEND_URL || '';
-    content.favicon = `${base}/uploads/${req.file.filename}`;
+    content.favicon = req.file.path;
     await content.save();
     res.json({ favicon: content.favicon, content });
   } catch (err) {
