@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build a Full-Stack Portfolio Website From Scratch</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1a1a2e;
+    background: #fff;
+    padding: 48px 64px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f3460;
+    border-bottom: 4px solid #e94560;
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+    margin-top: 48px;
+  }
+
+  h1:first-of-type { margin-top: 0; }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #16213e;
+    border-left: 5px solid #e94560;
+    padding-left: 12px;
+    margin-top: 40px;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f3460;
+    margin-top: 28px;
+    margin-bottom: 10px;
+  }
+
+  h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin-bottom: 14px;
+    color: #333;
+  }
+
+  ul, ol {
+    margin: 12px 0 16px 28px;
+  }
+
+  li {
+    margin-bottom: 6px;
+    color: #333;
+  }
+
+  pre {
+    background: #1a1a2e;
+    color: #e2e8f0;
+    padding: 20px 24px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 16px 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    border-left: 4px solid #e94560;
+  }
+
+  code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 12.5px;
+  }
+
+  p code, li code {
+    background: #f0f4ff;
+    color: #e94560;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12.5px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px 0;
+    font-size: 13px;
+  }
+
+  th {
+    background: #0f3460;
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #333;
+  }
+
+  tr:nth-child(even) td { background: #f8faff; }
+  tr:hover td { background: #eef2ff; }
+
+  blockquote {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  blockquote p {
+    margin: 0;
+    color: #92400e;
+    font-size: 13px;
+  }
+
+  hr {
+    border: none;
+    border-top: 2px solid #e2e8f0;
+    margin: 40px 0;
+  }
+
+  strong { color: #0f3460; font-weight: 700; }
+
+  a { color: #e94560; text-decoration: none; }
+
+  /* Cover page */
+  .cover {
+    text-align: center;
+    padding: 80px 40px;
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+    color: white;
+    border-radius: 16px;
+    margin-bottom: 60px;
+  }
+
+  .cover h1 {
+    font-size: 36px;
+    color: white;
+    border: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+  }
+
+  .cover .subtitle {
+    font-size: 18px;
+    color: #93c5fd;
+    margin-bottom: 32px;
+  }
+
+  .cover .badge {
+    display: inline-block;
+    background: #e94560;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 4px;
+  }
+
+  .cover .tech-list {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin-left: 0;
+  }
+
+  @media print {
+    body { padding: 20px 32px; }
+    pre { page-break-inside: avoid; }
+    h2 { page-break-before: auto; }
+    table { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Build a Full-Stack Portfolio Website</h1>
+  <p class="subtitle">A Complete Step-by-Step Guide From Scratch</p>
+  <ul class="tech-list">
+    <li><span class="badge">Node.js</span></li>
+    <li><span class="badge">Express</span></li>
+    <li><span class="badge">MongoDB</span></li>
+    <li><span class="badge">React</span></li>
+    <li><span class="badge">Tailwind CSS</span></li>
+    <li><span class="badge">Cloudinary</span></li>
+    <li><span class="badge">JWT Auth</span></li>
+    <li><span class="badge">Render</span></li>
+  </ul>
+</div>
+
+<h1>Build a Full-Stack Portfolio Website From Scratch</h1>
+<h3>A Complete Beginner-Friendly Guide</h3>
+<hr>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#chapter-1-understanding-what-we-are-building">Understanding What We Are Building</a></li>
+<li><a href="#chapter-2-installing-everything-you-need">Installing Everything You Need</a></li>
+<li><a href="#chapter-3-creating-your-accounts">Creating Your Accounts</a></li>
+<li><a href="#chapter-4-starting-the-project">Starting the Project</a></li>
+<li><a href="#chapter-5-building-the-backend-server">Building the Backend Server</a></li>
+<li><a href="#chapter-6-setting-up-mongodb-database">Setting Up MongoDB Database</a></li>
+<li><a href="#chapter-7-creating-database-models">Creating Database Models</a></li>
+<li><a href="#chapter-8-admin-login-system">Admin Login System</a></li>
+<li><a href="#chapter-9-building-the-api-routes">Building the API Routes</a></li>
+<li><a href="#chapter-10-setting-up-image-uploads-with-cloudinary">Setting Up Image Uploads with Cloudinary</a></li>
+<li><a href="#chapter-11-building-the-frontend-with-react">Building the Frontend with React</a></li>
+<li><a href="#chapter-12-building-the-admin-panel">Building the Admin Panel</a></li>
+<li><a href="#chapter-13-deploying-to-the-internet">Deploying to the Internet</a></li>
+<li><a href="#chapter-14-common-errors-and-how-to-fix-them">Common Errors and How to Fix Them</a></li>
+</ol>
+<hr>
+<h2>Chapter 1: Understanding What We Are Building</h2>
+<p>Before writing any code, understand the full picture.</p>
+<h3>What the visitor sees (Public Website)</h3>
+<ul>
+<li><strong>Hero section</strong> — your name, photo, tagline</li>
+<li><strong>About section</strong> — bio, education, location</li>
+<li><strong>Skills section</strong> — list of your skills with levels</li>
+<li><strong>Projects section</strong> — your projects with images and links</li>
+<li><strong>Experience section</strong> — your work/internship history</li>
+<li><strong>Contact section</strong> — a form to send you messages</li>
+</ul>
+<h3>What you see (Admin Panel)</h3>
+<ul>
+<li>A private page only you can access with a password</li>
+<li>Edit all content on the website without touching code</li>
+<li>Upload photos</li>
+<li>Add/delete projects and experiences</li>
+<li>Read messages sent through the contact form</li>
+</ul>
+<h3>How the two sides communicate</h3>
+<pre><code>Browser (React)  ←→  Server (Node.js/Express)  ←→  Database (MongoDB)
+                              ↕
+                       Cloudinary (images)
+</code></pre>
+<ul>
+<li>The <strong>frontend</strong> (React) is what people see in their browser</li>
+<li>The <strong>backend</strong> (Node.js) is the server that handles data</li>
+<li>The <strong>database</strong> (MongoDB) stores all the content permanently</li>
+<li><strong>Cloudinary</strong> stores all uploaded images permanently</li>
+</ul>
+<hr>
+<h2>Chapter 2: Installing Everything You Need</h2>
+<h3>Install Node.js</h3>
+<p>Node.js lets you run JavaScript on your computer (not just in the browser).</p>
+<ol>
+<li>Go to <strong>nodejs.org</strong></li>
+<li>Download the <strong>LTS version</strong> (Long Term Support)</li>
+<li>Install it with all default settings</li>
+<li>Verify it works — open your terminal and type:</li>
+</ol>
+<pre><code class="language-bash">node --version
+</code></pre>
+<p>You should see something like <code>v20.0.0</code></p>
+<p>Also verify npm (Node Package Manager) is installed:</p>
+<pre><code class="language-bash">npm --version
+</code></pre>
+<h3>Install VS Code</h3>
+<p>VS Code is the code editor you will use to write all your code.</p>
+<ol>
+<li>Go to <strong>code.visualstudio.com</strong></li>
+<li>Download and install it</li>
+</ol>
+<p>Useful VS Code extensions to install:</p>
+<ul>
+<li><strong>ES7+ React/Redux/React-Native snippets</strong> — shortcuts for React code</li>
+<li><strong>Tailwind CSS IntelliSense</strong> — helps with Tailwind class names</li>
+<li><strong>Prettier</strong> — formats your code automatically</li>
+</ul>
+<h3>Install Git</h3>
+<p>Git saves your code history and lets you upload to GitHub.</p>
+<ol>
+<li>Go to <strong>git-scm.com</strong></li>
+<li>Download and install</li>
+<li>After installing, open terminal and set your name and email:</li>
+</ol>
+<pre><code class="language-bash">git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;your@email.com&quot;
+</code></pre>
+<hr>
+<h2>Chapter 3: Creating Your Accounts</h2>
+<p>You need 4 free accounts. Create them all before writing any code.</p>
+<h3>1. GitHub (github.com)</h3>
+<ul>
+<li>Stores your code online</li>
+<li>Render reads your code from here to deploy it</li>
+</ul>
+<h3>2. MongoDB Atlas (cloud.mongodb.com)</h3>
+<ul>
+<li>Your cloud database</li>
+<li>Stores all portfolio content (text, links, etc.)</li>
+</ul>
+<h3>3. Cloudinary (cloudinary.com)</h3>
+<ul>
+<li>Stores all uploaded images permanently</li>
+<li>Required because Render deletes local files on restart</li>
+</ul>
+<h3>4. Render (render.com)</h3>
+<ul>
+<li>Hosts your backend server online</li>
+<li>Reads your code from GitHub and runs it</li>
+</ul>
+<hr>
+<h2>Chapter 4: Starting the Project</h2>
+<h3>Step 1 — Create the main project folder</h3>
+<p>Open your terminal and run:</p>
+<pre><code class="language-bash">mkdir Portifolio
+cd Portifolio
+git init
+</code></pre>
+<p><code>git init</code> starts tracking your code with Git.</p>
+<h3>Step 2 — Create the folder structure</h3>
+<pre><code class="language-bash">mkdir server
+mkdir server/models
+mkdir server/routes
+mkdir server/middleware
+</code></pre>
+<h3>Step 3 — Create a .gitignore file</h3>
+<p>This file tells Git what NOT to upload to GitHub (secret files, large folders).</p>
+<p>Create a file called <code>.gitignore</code> in the root of your project:</p>
+<pre><code>node_modules/
+.env
+dist/
+.DS_Store
+</code></pre>
+<blockquote>
+<p><strong>Very important:</strong> The <code>.env</code> file contains your passwords. Never upload it to GitHub.</p>
+</blockquote>
+<hr>
+<h2>Chapter 5: Building the Backend Server</h2>
+<p>The backend is the engine of your website. It receives requests, talks to the database, and sends back data.</p>
+<h3>Step 1 — Initialize the server</h3>
+<pre><code class="language-bash">cd server
+npm init -y
+</code></pre>
+<p>This creates a <code>package.json</code> file that tracks your project and its packages.</p>
+<h3>Step 2 — Install all required packages</h3>
+<pre><code class="language-bash">npm install express mongoose dotenv cors jsonwebtoken multer cloudinary multer-storage-cloudinary
+npm install nodemon --save-dev
+</code></pre>
+<p><strong>What each package does:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>express</code></td>
+<td>Creates the web server and handles URL routes</td>
+</tr>
+<tr>
+<td><code>mongoose</code></td>
+<td>Connects to MongoDB and defines data structure</td>
+</tr>
+<tr>
+<td><code>dotenv</code></td>
+<td>Reads secret keys from your .env file</td>
+</tr>
+<tr>
+<td><code>cors</code></td>
+<td>Allows the frontend to talk to the backend</td>
+</tr>
+<tr>
+<td><code>jsonwebtoken</code></td>
+<td>Creates and verifies admin login tokens</td>
+</tr>
+<tr>
+<td><code>multer</code></td>
+<td>Handles file uploads from forms</td>
+</tr>
+<tr>
+<td><code>cloudinary</code></td>
+<td>Connects to your Cloudinary account</td>
+</tr>
+<tr>
+<td><code>multer-storage-cloudinary</code></td>
+<td>Sends multer uploads directly to Cloudinary</td>
+</tr>
+<tr>
+<td><code>nodemon</code></td>
+<td>Automatically restarts the server when you save a file</td>
+</tr>
+</tbody></table>
+<h3>Step 3 — Update package.json scripts</h3>
+<p>Open <code>server/package.json</code> and update the <code>scripts</code> section:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;portfolio-server&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;main&quot;: &quot;index.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;node index.js&quot;,
+    &quot;dev&quot;: &quot;nodemon index.js&quot;
+  },
+  &quot;dependencies&quot;: {
+    ...
+  }
+}
+</code></pre>
+<ul>
+<li><code>npm start</code> — used by Render to run the server in production</li>
+<li><code>npm run dev</code> — used by you locally during development (auto-restarts)</li>
+</ul>
+<h3>Step 4 — Create the .env file</h3>
+<p>Create <code>server/.env</code> — this file holds all your secret keys:</p>
+<pre><code>MONGODB_URI=mongodb+srv://youruser:yourpassword@cluster0.xxxxx.mongodb.net/portfolio?retryWrites=true&amp;w=majority&amp;appName=Cluster0
+JWT_SECRET=write_any_long_random_string_here_like_this_xk29djs92
+ADMIN_PASSWORD=choose_your_admin_password
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+PORT=5000
+</code></pre>
+<blockquote>
+<p>You will fill these in as you set up MongoDB and Cloudinary in the next chapters.</p>
+</blockquote>
+<h3>Step 5 — Create the main server file</h3>
+<p>Create <code>server/index.js</code>:</p>
+<pre><code class="language-javascript">require(&#39;dotenv&#39;).config(); // Load .env file first
+const express = require(&#39;express&#39;);
+const cors = require(&#39;cors&#39;);
+const mongoose = require(&#39;mongoose&#39;);
+
+const app = express();
+
+// Middleware — runs on every request
+app.use(cors());           // Allow frontend to connect
+app.use(express.json());   // Read JSON from request body
+
+// API Routes — each file handles a section
+app.use(&#39;/api/auth&#39;,        require(&#39;./routes/auth&#39;));
+app.use(&#39;/api/content&#39;,     require(&#39;./routes/content&#39;));
+app.use(&#39;/api/projects&#39;,    require(&#39;./routes/projects&#39;));
+app.use(&#39;/api/experiences&#39;, require(&#39;./routes/experiences&#39;));
+app.use(&#39;/api/contact&#39;,     require(&#39;./routes/contact&#39;));
+
+// Health check — visit /api/health to confirm server is running
+app.get(&#39;/api/health&#39;, (req, res) =&gt; {
+  res.json({ status: &#39;ok&#39;, message: &#39;Server is running.&#39; });
+});
+
+const PORT = process.env.PORT || 5000;
+
+// Connect to MongoDB first, then start the server
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() =&gt; {
+    console.log(&#39;Connected to MongoDB&#39;);
+    app.listen(PORT, () =&gt; console.log(`Server running on port ${PORT}`));
+  })
+  .catch(err =&gt; {
+    console.error(&#39;MongoDB connection failed:&#39;, err.message);
+    process.exit(1); // Stop the server if database fails
+  });
+</code></pre>
+<p><strong>How this works:</strong></p>
+<ol>
+<li><code>dotenv</code> reads your <code>.env</code> file and makes values available as <code>process.env.VARIABLE_NAME</code></li>
+<li>Express creates a web server</li>
+<li><code>cors()</code> allows the React frontend to make requests to this server</li>
+<li>Each <code>app.use(&#39;/api/...&#39;)</code> connects a route file to a URL path</li>
+<li><code>mongoose.connect()</code> connects to MongoDB — if it fails, the server stops</li>
+</ol>
+<hr>
+<h2>Chapter 6: Setting Up MongoDB Database</h2>
+<p>MongoDB is a NoSQL database — it stores data as JSON-like documents instead of tables.</p>
+<h3>Step 1 — Create a cluster on MongoDB Atlas</h3>
+<ol>
+<li>Go to <strong>cloud.mongodb.com</strong> and sign in</li>
+<li>Click <strong>&quot;Create&quot;</strong></li>
+<li>Choose <strong>&quot;Free&quot;</strong> tier (M0)</li>
+<li>Choose a cloud provider (AWS) and a region near you</li>
+<li>Give your cluster a name — e.g., <code>Cluster0</code></li>
+<li>Click <strong>&quot;Create Deployment&quot;</strong></li>
+</ol>
+<h3>Step 2 — Create a database user</h3>
+<p>This is the username/password your server will use to connect.</p>
+<ol>
+<li>In Atlas, go to <strong>Database &amp; Network Access</strong> (left sidebar)</li>
+<li>Click the <strong>&quot;Database Users&quot;</strong> tab</li>
+<li>Click <strong>&quot;Add New Database User&quot;</strong></li>
+<li>Choose <strong>&quot;Password&quot;</strong> authentication</li>
+<li>Enter a username: e.g., <code>myapp_user</code></li>
+<li>Enter a strong password: e.g., <code>StrongPass2026</code></li>
+<li>Under <strong>&quot;Database User Privileges&quot;</strong>, select <strong>&quot;Atlas Admin&quot;</strong></li>
+<li>Click <strong>&quot;Add User&quot;</strong></li>
+</ol>
+<blockquote>
+<p>Save the username and password — you need them for the connection string.</p>
+</blockquote>
+<h3>Step 3 — Allow all IP addresses</h3>
+<p>Render uses dynamic (changing) IP addresses, so you must allow all IPs.</p>
+<ol>
+<li>Still in <strong>Database &amp; Network Access</strong></li>
+<li>Click the <strong>&quot;Network Access&quot;</strong> tab</li>
+<li>Click <strong>&quot;Add IP Address&quot;</strong></li>
+<li>In the field, type: <code>0.0.0.0/0</code></li>
+<li>Click <strong>&quot;Confirm&quot;</strong></li>
+</ol>
+<p>This allows connections from any IP address — required for Render to connect.</p>
+<h3>Step 4 — Get the connection string</h3>
+<ol>
+<li>Go to <strong>Clusters</strong> in Atlas</li>
+<li>Click <strong>&quot;Connect&quot;</strong> on your cluster</li>
+<li>Choose <strong>&quot;Drivers&quot;</strong></li>
+<li>Copy the connection string — it looks like:<pre><code>mongodb+srv://myapp_user:&lt;password&gt;@cluster0.xxxxx.mongodb.net/
+</code></pre>
+</li>
+<li>Replace <code>&lt;password&gt;</code> with your actual password</li>
+<li>Add <code>portfolio</code> as the database name at the end:<pre><code>mongodb+srv://myapp_user:StrongPass2026@cluster0.xxxxx.mongodb.net/portfolio?retryWrites=true&amp;w=majority&amp;appName=Cluster0
+</code></pre>
+</li>
+<li>Paste this as <code>MONGODB_URI</code> in your <code>server/.env</code> file</li>
+</ol>
+<h3>Step 5 — Test the connection</h3>
+<p>Start the server and check if it connects:</p>
+<pre><code class="language-bash">cd server
+npm run dev
+</code></pre>
+<p>You should see:</p>
+<pre><code>Connected to MongoDB
+Server running on port 5000
+</code></pre>
+<p>If you see an error, check:</p>
+<ul>
+<li>Is the password correct in the connection string?</li>
+<li>Did you add <code>0.0.0.0/0</code> to Network Access?</li>
+<li>Is the cluster fully created (can take 1-3 minutes)?</li>
+</ul>
+<hr>
+<h2>Chapter 7: Creating Database Models</h2>
+<p>A model is a blueprint that defines the shape of your data in MongoDB.</p>
+<h3>Content Model</h3>
+<p>This stores everything on the main portfolio page.</p>
+<p>Create <code>server/models/Content.js</code>:</p>
+<pre><code class="language-javascript">const mongoose = require(&#39;mongoose&#39;);
+
+const contentSchema = new mongoose.Schema({
+  // Browser tab icon
+  favicon: { type: String, default: &#39;&#39; },
+
+  // Hero section — top of the page
+  hero: {
+    name:       { type: String, default: &#39;&#39; },
+    tagline:    { type: String, default: &#39;&#39; },
+    subTagline: { type: String, default: &#39;&#39; },
+    photo:      { type: String, default: &#39;&#39; },
+    resumeUrl:  { type: String, default: &#39;&#39; },
+  },
+
+  // About section
+  about: {
+    bio:       { type: String, default: &#39;&#39; },
+    education: { type: String, default: &#39;&#39; },
+    location:  { type: String, default: &#39;&#39; },
+  },
+
+  // Skills list
+  skills: [{
+    name:     { type: String },
+    level:    { type: String, enum: [&#39;Beginner&#39;, &#39;Intermediate&#39;, &#39;Advanced&#39;] },
+    category: { type: String },
+  }],
+
+  // Social media links
+  social: [{
+    platform: { type: String },
+    url:      { type: String },
+  }],
+});
+
+module.exports = mongoose.model(&#39;Content&#39;, contentSchema);
+</code></pre>
+<h3>Project Model</h3>
+<p>Create <code>server/models/Project.js</code>:</p>
+<pre><code class="language-javascript">const mongoose = require(&#39;mongoose&#39;);
+
+const projectSchema = new mongoose.Schema({
+  title:               { type: String, required: true },
+  description:         { type: String, default: &#39;&#39; },
+  detailedDescription: { type: String, default: &#39;&#39; },
+  techStack:           [String],
+  image:               { type: String, default: &#39;&#39; },
+  screenshots:         [String],
+  liveUrl:             { type: String, default: &#39;&#39; },
+  githubUrl:           { type: String, default: &#39;&#39; },
+  featured:            { type: Boolean, default: false },
+  order:               { type: Number, default: 0 },
+  challenges:          { type: String, default: &#39;&#39; },
+  outcomes:            { type: String, default: &#39;&#39; },
+  duration:            { type: String, default: &#39;&#39; },
+});
+
+module.exports = mongoose.model(&#39;Project&#39;, projectSchema);
+</code></pre>
+<h3>Experience Model</h3>
+<p>Create <code>server/models/Experience.js</code>:</p>
+<pre><code class="language-javascript">const mongoose = require(&#39;mongoose&#39;);
+
+const experienceSchema = new mongoose.Schema({
+  company:             { type: String, required: true },
+  role:                { type: String, default: &#39;&#39; },
+  type:                { type: String, default: &#39;Full-time&#39; },
+  duration:            { type: String, default: &#39;&#39; },
+  location:            { type: String, default: &#39;&#39; },
+  current:             { type: Boolean, default: false },
+  logo:                { type: String, default: &#39;&#39; },
+  description:         { type: String, default: &#39;&#39; },
+  detailedDescription: { type: String, default: &#39;&#39; },
+  skills:              [String],
+  highlights:          [String],
+  order:               { type: Number, default: 0 },
+});
+
+module.exports = mongoose.model(&#39;Experience&#39;, experienceSchema);
+</code></pre>
+<h3>Message Model</h3>
+<p>Create <code>server/models/Message.js</code>:</p>
+<pre><code class="language-javascript">const mongoose = require(&#39;mongoose&#39;);
+
+const messageSchema = new mongoose.Schema({
+  name:      { type: String, required: true },
+  email:     { type: String, required: true },
+  message:   { type: String, required: true },
+  read:      { type: Boolean, default: false },
+  createdAt: { type: Date, default: Date.now },
+});
+
+module.exports = mongoose.model(&#39;Message&#39;, messageSchema);
+</code></pre>
+<hr>
+<h2>Chapter 8: Admin Login System</h2>
+<p>The admin panel must be protected. Only you should be able to edit content. This is done using <strong>JWT (JSON Web Tokens)</strong>.</p>
+<h3>How JWT authentication works</h3>
+<pre><code>1. You enter the password in the admin login page
+2. Frontend sends the password to POST /api/auth/login
+3. Server checks: does the password match ADMIN_PASSWORD in .env?
+4. If yes: server creates a token and sends it back
+5. Frontend saves the token in localStorage
+6. Every future admin request includes: Authorization: Bearer &lt;token&gt;
+7. Server verifies the token before allowing the request
+</code></pre>
+<h3>The auth middleware</h3>
+<p>This function runs before any protected route to check the token.</p>
+<p>Create <code>server/middleware/auth.js</code>:</p>
+<pre><code class="language-javascript">const jwt = require(&#39;jsonwebtoken&#39;);
+
+function protect(req, res, next) {
+  // Get the Authorization header
+  const header = req.headers.authorization;
+
+  // Check if it exists and starts with &quot;Bearer &quot;
+  if (!header || !header.startsWith(&#39;Bearer &#39;)) {
+    return res.status(401).json({ message: &#39;No token provided.&#39; });
+  }
+
+  // Extract the token (remove &quot;Bearer &quot; from the start)
+  const token = header.split(&#39; &#39;)[1];
+
+  try {
+    // Verify the token using the secret key
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    next(); // Token is valid, continue to the route
+  } catch {
+    res.status(401).json({ message: &#39;Token is not valid.&#39; });
+  }
+}
+
+module.exports = { protect };
+</code></pre>
+<h3>The auth route</h3>
+<p>Create <code>server/routes/auth.js</code>:</p>
+<pre><code class="language-javascript">const express = require(&#39;express&#39;);
+const router = express.Router();
+const jwt = require(&#39;jsonwebtoken&#39;);
+const { protect } = require(&#39;../middleware/auth&#39;);
+
+// POST /api/auth/login
+router.post(&#39;/login&#39;, (req, res) =&gt; {
+  const { password } = req.body;
+
+  // Check if password matches the one in .env
+  if (password !== process.env.ADMIN_PASSWORD) {
+    return res.status(401).json({ message: &#39;Invalid password.&#39; });
+  }
+
+  // Create a token that expires in 7 days
+  const token = jwt.sign(
+    { role: &#39;admin&#39; },
+    process.env.JWT_SECRET,
+    { expiresIn: &#39;7d&#39; }
+  );
+
+  res.json({ token });
+});
+
+// GET /api/auth/verify — check if token is still valid
+router.get(&#39;/verify&#39;, protect, (req, res) =&gt; {
+  res.json({ valid: true });
+});
+
+module.exports = router;
+</code></pre>
+<hr>
+<h2>Chapter 9: Building the API Routes</h2>
+<p>Routes are the URLs your frontend will call to read and write data.</p>
+<h3>Content Route</h3>
+<p>Handles hero, about, skills, social links, and photo upload.</p>
+<p>Create <code>server/routes/content.js</code>:</p>
+<pre><code class="language-javascript">const express = require(&#39;express&#39;);
+const router = express.Router();
+const { protect } = require(&#39;../middleware/auth&#39;);
+const Content = require(&#39;../models/Content&#39;);
+const { upload } = require(&#39;../cloudinary&#39;);
+
+// Helper: always get or create the one content document
+async function getOrCreateContent() {
+  let content = await Content.findOne();
+  if (!content) content = await Content.create({});
+  return content;
+}
+
+// GET /api/content — public, anyone can read
+router.get(&#39;/&#39;, async (req, res) =&gt; {
+  try {
+    res.json(await getOrCreateContent());
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// PUT /api/content/hero — update hero text (admin only)
+router.put(&#39;/hero&#39;, protect, async (req, res) =&gt; {
+  try {
+    const { name, tagline, subTagline, resumeUrl } = req.body;
+    const content = await getOrCreateContent();
+    if (name !== undefined)       content.hero.name = name;
+    if (tagline !== undefined)    content.hero.tagline = tagline;
+    if (subTagline !== undefined) content.hero.subTagline = subTagline;
+    if (resumeUrl !== undefined)  content.hero.resumeUrl = resumeUrl;
+    await content.save();
+    res.json(content);
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// POST /api/content/hero/photo — upload profile photo (admin only)
+router.post(&#39;/hero/photo&#39;, protect, upload.single(&#39;photo&#39;), async (req, res) =&gt; {
+  try {
+    if (!req.file) return res.status(400).json({ message: &#39;No file uploaded.&#39; });
+    const content = await getOrCreateContent();
+    content.hero.photo = req.file.path; // Cloudinary gives us the URL in req.file.path
+    await content.save();
+    res.json({ photo: content.hero.photo, content });
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// POST /api/content/favicon — upload favicon (admin only)
+router.post(&#39;/favicon&#39;, protect, upload.single(&#39;favicon&#39;), async (req, res) =&gt; {
+  try {
+    if (!req.file) return res.status(400).json({ message: &#39;No file uploaded.&#39; });
+    const content = await getOrCreateContent();
+    content.favicon = req.file.path;
+    await content.save();
+    res.json({ favicon: content.favicon, content });
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// PUT /api/content/about — update about section (admin only)
+router.put(&#39;/about&#39;, protect, async (req, res) =&gt; {
+  try {
+    const { bio, education, location } = req.body;
+    const content = await getOrCreateContent();
+    if (bio !== undefined)       content.about.bio = bio;
+    if (education !== undefined) content.about.education = education;
+    if (location !== undefined)  content.about.location = location;
+    await content.save();
+    res.json(content);
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// PUT /api/content/skills — update skills list (admin only)
+router.put(&#39;/skills&#39;, protect, async (req, res) =&gt; {
+  try {
+    const content = await getOrCreateContent();
+    content.skills = req.body.skills;
+    await content.save();
+    res.json(content);
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// PUT /api/content/social — update social links (admin only)
+router.put(&#39;/social&#39;, protect, async (req, res) =&gt; {
+  try {
+    if (!Array.isArray(req.body.links)) {
+      return res.status(400).json({ message: &#39;links must be an array.&#39; });
+    }
+    const content = await getOrCreateContent();
+    content.social = req.body.links.filter(l =&gt; l.platform &amp;&amp; l.url);
+    await content.save();
+    res.json(content);
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+module.exports = router;
+</code></pre>
+<h3>Projects Route</h3>
+<p>Create <code>server/routes/projects.js</code>:</p>
+<pre><code class="language-javascript">const express = require(&#39;express&#39;);
+const router = express.Router();
+const { protect } = require(&#39;../middleware/auth&#39;);
+const Project = require(&#39;../models/Project&#39;);
+const { upload } = require(&#39;../cloudinary&#39;);
+
+// GET /api/projects — get all projects (public)
+router.get(&#39;/&#39;, async (req, res) =&gt; {
+  try {
+    const projects = await Project.find().sort({ order: 1 });
+    res.json(projects);
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// GET /api/projects/:id — get one project (public)
+router.get(&#39;/:id&#39;, async (req, res) =&gt; {
+  try {
+    const project = await Project.findById(req.params.id);
+    if (!project) return res.status(404).json({ message: &#39;Project not found.&#39; });
+    res.json(project);
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// POST /api/projects — create new project (admin only)
+router.post(&#39;/&#39;, protect, upload.single(&#39;image&#39;), async (req, res) =&gt; {
+  try {
+    const {
+      title, description, detailedDescription, techStack,
+      liveUrl, githubUrl, featured, order, challenges, outcomes, duration
+    } = req.body;
+
+    const project = await Project.create({
+      title:               title || &#39;&#39;,
+      description:         description || &#39;&#39;,
+      detailedDescription: detailedDescription || &#39;&#39;,
+      techStack:           techStack ? techStack.split(&#39;,&#39;).map(t =&gt; t.trim()).filter(Boolean) : [],
+      image:               req.file ? req.file.path : &#39;&#39;,
+      screenshots:         [],
+      liveUrl:             liveUrl || &#39;&#39;,
+      githubUrl:           githubUrl || &#39;&#39;,
+      featured:            featured === &#39;true&#39; || featured === true,
+      order:               parseInt(order) || 0,
+      challenges:          challenges || &#39;&#39;,
+      outcomes:            outcomes || &#39;&#39;,
+      duration:            duration || &#39;&#39;,
+    });
+
+    res.status(201).json(project);
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// PUT /api/projects/:id — update a project (admin only)
+router.put(&#39;/:id&#39;, protect, upload.single(&#39;image&#39;), async (req, res) =&gt; {
+  try {
+    const project = await Project.findById(req.params.id);
+    if (!project) return res.status(404).json({ message: &#39;Project not found.&#39; });
+
+    const {
+      title, description, detailedDescription, techStack,
+      liveUrl, githubUrl, featured, order, challenges, outcomes, duration
+    } = req.body;
+
+    if (title !== undefined)               project.title = title;
+    if (description !== undefined)         project.description = description;
+    if (detailedDescription !== undefined) project.detailedDescription = detailedDescription;
+    if (techStack !== undefined)           project.techStack = techStack.split(&#39;,&#39;).map(t =&gt; t.trim()).filter(Boolean);
+    if (liveUrl !== undefined)             project.liveUrl = liveUrl;
+    if (githubUrl !== undefined)           project.githubUrl = githubUrl;
+    if (featured !== undefined)            project.featured = featured === &#39;true&#39; || featured === true;
+    if (order !== undefined)               project.order = parseInt(order) || 0;
+    if (challenges !== undefined)          project.challenges = challenges;
+    if (outcomes !== undefined)            project.outcomes = outcomes;
+    if (duration !== undefined)            project.duration = duration;
+    if (req.file)                          project.image = req.file.path;
+
+    await project.save();
+    res.json(project);
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// POST /api/projects/:id/screenshots — add screenshot (admin only)
+router.post(&#39;/:id/screenshots&#39;, protect, upload.single(&#39;screenshot&#39;), async (req, res) =&gt; {
+  try {
+    const project = await Project.findById(req.params.id);
+    if (!project) return res.status(404).json({ message: &#39;Project not found.&#39; });
+    if (!req.file)  return res.status(400).json({ message: &#39;No file uploaded.&#39; });
+    project.screenshots.push(req.file.path);
+    await project.save();
+    res.json(project);
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// DELETE /api/projects/:id — delete a project (admin only)
+router.delete(&#39;/:id&#39;, protect, async (req, res) =&gt; {
+  try {
+    const project = await Project.findByIdAndDelete(req.params.id);
+    if (!project) return res.status(404).json({ message: &#39;Project not found.&#39; });
+    res.json({ message: &#39;Project deleted.&#39; });
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+module.exports = router;
+</code></pre>
+<h3>Contact Route</h3>
+<p>Create <code>server/routes/contact.js</code>:</p>
+<pre><code class="language-javascript">const express = require(&#39;express&#39;);
+const router = express.Router();
+const { protect } = require(&#39;../middleware/auth&#39;);
+const Message = require(&#39;../models/Message&#39;);
+
+// POST /api/contact — send a message (public)
+router.post(&#39;/&#39;, async (req, res) =&gt; {
+  try {
+    const { name, email, message } = req.body;
+    if (!name || !email || !message) {
+      return res.status(400).json({ message: &#39;All fields are required.&#39; });
+    }
+    const msg = await Message.create({ name, email, message });
+    res.status(201).json({ message: &#39;Message sent successfully!&#39;, id: msg._id });
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// GET /api/contact — read all messages (admin only)
+router.get(&#39;/&#39;, protect, async (req, res) =&gt; {
+  try {
+    const messages = await Message.find().sort({ createdAt: -1 });
+    res.json(messages);
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// PUT /api/contact/:id/read — mark as read (admin only)
+router.put(&#39;/:id/read&#39;, protect, async (req, res) =&gt; {
+  try {
+    const msg = await Message.findByIdAndUpdate(
+      req.params.id,
+      { read: true },
+      { new: true }
+    );
+    res.json(msg);
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+// DELETE /api/contact/:id — delete message (admin only)
+router.delete(&#39;/:id&#39;, protect, async (req, res) =&gt; {
+  try {
+    await Message.findByIdAndDelete(req.params.id);
+    res.json({ message: &#39;Message deleted.&#39; });
+  } catch (err) {
+    res.status(500).json({ message: &#39;Server error.&#39; });
+  }
+});
+
+module.exports = router;
+</code></pre>
+<hr>
+<h2>Chapter 10: Setting Up Image Uploads with Cloudinary</h2>
+<h3>Why Cloudinary?</h3>
+<p>When you upload an image to your server and save it to the <code>uploads/</code> folder, the image only exists on that server&#39;s hard drive. Render (and most cloud hosts) wipes the hard drive every time the server restarts. This means all uploaded images disappear.</p>
+<p>Cloudinary is a cloud service that stores images permanently. When a user uploads an image:</p>
+<ol>
+<li>The image goes from the browser to your server</li>
+<li>Your server immediately forwards it to Cloudinary</li>
+<li>Cloudinary stores it and gives back a permanent URL</li>
+<li>You save that URL in MongoDB</li>
+</ol>
+<h3>Step 1 — Set up your Cloudinary account</h3>
+<ol>
+<li>Go to <strong>cloudinary.com</strong> and create a free account</li>
+<li>After logging in, go to your <strong>Dashboard</strong></li>
+<li>You will see your <strong>Cloud name</strong> (e.g., <code>dqfc0gio5</code>)</li>
+<li>Click <strong>&quot;Go to API Keys&quot;</strong></li>
+<li>Copy the <strong>API Key</strong> and <strong>API Secret</strong></li>
+<li>Add all 3 values to your <code>server/.env</code> file:</li>
+</ol>
+<pre><code>CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+</code></pre>
+<h3>Step 2 — Create the Cloudinary config file</h3>
+<p>Create <code>server/cloudinary.js</code>:</p>
+<pre><code class="language-javascript">const cloudinary = require(&#39;cloudinary&#39;).v2;
+const { CloudinaryStorage } = require(&#39;multer-storage-cloudinary&#39;);
+const multer = require(&#39;multer&#39;);
+
+// Configure Cloudinary with your account credentials
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key:    process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
+
+// Tell multer to send files to Cloudinary instead of local disk
+const storage = new CloudinaryStorage({
+  cloudinary,
+  params: {
+    folder: &#39;portfolio&#39;,          // All images go into a &quot;portfolio&quot; folder
+    allowed_formats: [&#39;jpg&#39;, &#39;jpeg&#39;, &#39;png&#39;, &#39;webp&#39;, &#39;gif&#39;],
+  },
+});
+
+// Create the upload handler with a 5MB file size limit
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 }
+});
+
+module.exports = { cloudinary, upload };
+</code></pre>
+<h3>Step 3 — How to use it in routes</h3>
+<p>In any route that accepts an image:</p>
+<pre><code class="language-javascript">const { upload } = require(&#39;../cloudinary&#39;);
+
+// upload.single(&#39;photo&#39;) means accept one file from a form field named &quot;photo&quot;
+router.post(&#39;/hero/photo&#39;, protect, upload.single(&#39;photo&#39;), async (req, res) =&gt; {
+  // After upload, req.file.path is the permanent Cloudinary URL
+  // Example: https://res.cloudinary.com/dqfc0gio5/image/upload/v1234/portfolio/photo.jpg
+  const imageUrl = req.file.path;
+  // Save imageUrl to database
+});
+</code></pre>
+<h3>Step 4 — How the frontend sends an image</h3>
+<pre><code class="language-javascript">const formData = new FormData();
+formData.append(&#39;photo&#39;, selectedFile); // &#39;photo&#39; must match the field name in the route
+
+await axios.post(&#39;/api/content/hero/photo&#39;, formData, {
+  headers: {
+    &#39;Content-Type&#39;: &#39;multipart/form-data&#39;,
+    &#39;Authorization&#39;: `Bearer ${token}`
+  }
+});
+</code></pre>
+<hr>
+<h2>Chapter 11: Building the Frontend with React</h2>
+<h3>Step 1 — Create the React app</h3>
+<p>From the root of your project (not inside <code>server/</code>):</p>
+<pre><code class="language-bash">cd ..  # Go back to the project root
+npm create vite@latest . -- --template react
+npm install
+</code></pre>
+<p>When asked, choose <strong>React</strong> and <strong>JavaScript</strong>.</p>
+<h3>Step 2 — Install frontend packages</h3>
+<pre><code class="language-bash">npm install react-router-dom axios react-toastify
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>react-router-dom</code></td>
+<td>Navigate between pages without reloading</td>
+</tr>
+<tr>
+<td><code>axios</code></td>
+<td>Make HTTP requests to your backend API</td>
+</tr>
+<tr>
+<td><code>react-toastify</code></td>
+<td>Show toast notifications (success/error messages)</td>
+</tr>
+<tr>
+<td><code>tailwindcss</code></td>
+<td>CSS framework for fast styling</td>
+</tr>
+</tbody></table>
+<h3>Step 3 — Configure Tailwind CSS</h3>
+<p>In <code>tailwind.config.js</code>:</p>
+<pre><code class="language-javascript">export default {
+  content: [
+    &#39;./index.html&#39;,
+    &#39;./src/**/*.{js,ts,jsx,tsx}&#39;,
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+</code></pre>
+<p>In <code>src/index.css</code>, replace everything with:</p>
+<pre><code class="language-css">@tailwind base;
+@tailwind components;
+@tailwind utilities;
+</code></pre>
+<h3>Step 4 — Create the API helper</h3>
+<p>Create <code>src/api.js</code>:</p>
+<pre><code class="language-javascript">import axios from &#39;axios&#39;;
+
+const API = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || &#39;http://localhost:5000/api&#39;,
+});
+
+// Attach the admin token to every request automatically
+API.interceptors.request.use(config =&gt; {
+  const token = localStorage.getItem(&#39;adminToken&#39;);
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+export default API;
+</code></pre>
+<h3>Step 5 — Create the .env file for the frontend</h3>
+<p>Create <code>.env</code> in the project root (not in server/):</p>
+<pre><code>VITE_API_URL=https://your-render-url.onrender.com/api
+</code></pre>
+<p>During development you can use:</p>
+<pre><code>VITE_API_URL=http://localhost:5000/api
+</code></pre>
+<h3>Step 6 — Set up routing</h3>
+<p>Edit <code>src/App.jsx</code>:</p>
+<pre><code class="language-jsx">import { BrowserRouter, Routes, Route, Navigate } from &#39;react-router-dom&#39;;
+import { ToastContainer } from &#39;react-toastify&#39;;
+import &#39;react-toastify/dist/ReactToastify.css&#39;;
+
+import Portfolio from &#39;./pages/Portfolio&#39;;
+import Admin from &#39;./pages/Admin&#39;;
+import Login from &#39;./pages/Login&#39;;
+
+// Protect admin routes — redirect to login if not authenticated
+function PrivateRoute({ children }) {
+  const token = localStorage.getItem(&#39;adminToken&#39;);
+  return token ? children : &lt;Navigate to=&quot;/admin/login&quot; replace /&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;ToastContainer position=&quot;top-right&quot; autoClose={3000} /&gt;
+      &lt;Routes&gt;
+        &lt;Route path=&quot;/&quot;             element={&lt;Portfolio /&gt;} /&gt;
+        &lt;Route path=&quot;/admin/login&quot;  element={&lt;Login /&gt;} /&gt;
+        &lt;Route path=&quot;/admin/*&quot;      element={
+          &lt;PrivateRoute&gt;
+            &lt;Admin /&gt;
+          &lt;/PrivateRoute&gt;
+        } /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+</code></pre>
+<h3>Step 7 — Fetch and display content</h3>
+<p>Example hero section that loads from the API:</p>
+<p>Create <code>src/components/Hero.jsx</code>:</p>
+<pre><code class="language-jsx">import { useState, useEffect } from &#39;react&#39;;
+import API from &#39;../api&#39;;
+
+export default function Hero() {
+  const [content, setContent] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() =&gt; {
+    API.get(&#39;/content&#39;)
+      .then(res =&gt; setContent(res.data))
+      .catch(err =&gt; console.error(err))
+      .finally(() =&gt; setLoading(false));
+  }, []);
+
+  if (loading) return &lt;div className=&quot;text-center py-20&quot;&gt;Loading...&lt;/div&gt;;
+  if (!content) return null;
+
+  return (
+    &lt;section className=&quot;min-h-screen flex flex-col items-center justify-center text-center bg-gray-900 text-white&quot;&gt;
+      {content.hero.photo &amp;&amp; (
+        &lt;img
+          src={content.hero.photo}
+          alt=&quot;Profile&quot;
+          className=&quot;w-40 h-40 rounded-full object-cover mb-6&quot;
+        /&gt;
+      )}
+      &lt;h1 className=&quot;text-5xl font-bold mb-4&quot;&gt;{content.hero.name}&lt;/h1&gt;
+      &lt;p className=&quot;text-xl text-blue-400 mb-2&quot;&gt;{content.hero.tagline}&lt;/p&gt;
+      &lt;p className=&quot;text-gray-400&quot;&gt;{content.hero.subTagline}&lt;/p&gt;
+      {content.hero.resumeUrl &amp;&amp; (
+        &lt;a
+          href={content.hero.resumeUrl}
+          target=&quot;_blank&quot;
+          rel=&quot;noreferrer&quot;
+          className=&quot;mt-8 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700&quot;
+        &gt;
+          Download Resume
+        &lt;/a&gt;
+      )}
+    &lt;/section&gt;
+  );
+}
+</code></pre>
+<hr>
+<h2>Chapter 12: Building the Admin Panel</h2>
+<h3>Login Page</h3>
+<p>Create <code>src/pages/Login.jsx</code>:</p>
+<pre><code class="language-jsx">import { useState } from &#39;react&#39;;
+import { useNavigate, Navigate } from &#39;react-router-dom&#39;;
+import API from &#39;../api&#39;;
+
+export default function Login() {
+  const [password, setPassword] = useState(&#39;&#39;);
+  const [error, setError] = useState(&#39;&#39;);
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  // Already logged in — go to admin panel
+  if (localStorage.getItem(&#39;adminToken&#39;)) {
+    return &lt;Navigate to=&quot;/admin&quot; replace /&gt;;
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setLoading(true);
+    setError(&#39;&#39;);
+
+    try {
+      const res = await API.post(&#39;/auth/login&#39;, { password });
+      localStorage.setItem(&#39;adminToken&#39;, res.data.token);
+      navigate(&#39;/admin&#39;);
+    } catch {
+      setError(&#39;Wrong password. Try again.&#39;);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    &lt;div className=&quot;min-h-screen flex items-center justify-center bg-gray-900&quot;&gt;
+      &lt;div className=&quot;bg-gray-800 p-8 rounded-xl w-full max-w-sm&quot;&gt;
+        &lt;h1 className=&quot;text-white text-2xl font-bold mb-6 text-center&quot;&gt;
+          Admin Login
+        &lt;/h1&gt;
+
+        {error &amp;&amp; (
+          &lt;p className=&quot;bg-red-500/20 text-red-400 p-3 rounded mb-4 text-sm&quot;&gt;
+            {error}
+          &lt;/p&gt;
+        )}
+
+        &lt;form onSubmit={handleSubmit}&gt;
+          &lt;input
+            type=&quot;password&quot;
+            value={password}
+            onChange={e =&gt; setPassword(e.target.value)}
+            placeholder=&quot;Enter your admin password&quot;
+            required
+            className=&quot;w-full bg-gray-700 text-white p-3 rounded-lg mb-4 outline-none focus:ring-2 focus:ring-blue-500&quot;
+          /&gt;
+          &lt;button
+            type=&quot;submit&quot;
+            disabled={loading}
+            className=&quot;w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold p-3 rounded-lg disabled:opacity-50&quot;
+          &gt;
+            {loading ? &#39;Logging in...&#39; : &#39;Login&#39;}
+          &lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<h3>Editing hero content from admin</h3>
+<p>Example of an admin form that updates the hero section:</p>
+<pre><code class="language-jsx">import { useState, useEffect } from &#39;react&#39;;
+import { toast } from &#39;react-toastify&#39;;
+import API from &#39;../../api&#39;;
+
+export default function HeroEditor() {
+  const [form, setForm] = useState({ name: &#39;&#39;, tagline: &#39;&#39;, subTagline: &#39;&#39;, resumeUrl: &#39;&#39; });
+  const [photoFile, setPhotoFile] = useState(null);
+  const [saving, setSaving] = useState(false);
+
+  // Load current content on page load
+  useEffect(() =&gt; {
+    API.get(&#39;/content&#39;).then(res =&gt; {
+      const h = res.data.hero;
+      setForm({
+        name:       h.name || &#39;&#39;,
+        tagline:    h.tagline || &#39;&#39;,
+        subTagline: h.subTagline || &#39;&#39;,
+        resumeUrl:  h.resumeUrl || &#39;&#39;,
+      });
+    });
+  }, []);
+
+  // Save text changes
+  async function handleSave(e) {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      await API.put(&#39;/content/hero&#39;, form);
+      toast.success(&#39;Hero section saved!&#39;);
+    } catch {
+      toast.error(&#39;Failed to save.&#39;);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  // Upload profile photo
+  async function handlePhotoUpload() {
+    if (!photoFile) return;
+    const formData = new FormData();
+    formData.append(&#39;photo&#39;, photoFile);
+    try {
+      await API.post(&#39;/content/hero/photo&#39;, formData, {
+        headers: { &#39;Content-Type&#39;: &#39;multipart/form-data&#39; }
+      });
+      toast.success(&#39;Photo uploaded!&#39;);
+    } catch {
+      toast.error(&#39;Failed to upload photo.&#39;);
+    }
+  }
+
+  return (
+    &lt;div className=&quot;p-6&quot;&gt;
+      &lt;h2 className=&quot;text-white text-xl font-bold mb-4&quot;&gt;Edit Hero Section&lt;/h2&gt;
+
+      &lt;form onSubmit={handleSave} className=&quot;space-y-4 mb-8&quot;&gt;
+        &lt;input
+          value={form.name}
+          onChange={e =&gt; setForm({ ...form, name: e.target.value })}
+          placeholder=&quot;Your Name&quot;
+          className=&quot;w-full bg-gray-700 text-white p-3 rounded&quot;
+        /&gt;
+        &lt;input
+          value={form.tagline}
+          onChange={e =&gt; setForm({ ...form, tagline: e.target.value })}
+          placeholder=&quot;Tagline&quot;
+          className=&quot;w-full bg-gray-700 text-white p-3 rounded&quot;
+        /&gt;
+        &lt;input
+          value={form.subTagline}
+          onChange={e =&gt; setForm({ ...form, subTagline: e.target.value })}
+          placeholder=&quot;Sub-tagline&quot;
+          className=&quot;w-full bg-gray-700 text-white p-3 rounded&quot;
+        /&gt;
+        &lt;button
+          type=&quot;submit&quot;
+          disabled={saving}
+          className=&quot;bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700&quot;
+        &gt;
+          {saving ? &#39;Saving...&#39; : &#39;Save Changes&#39;}
+        &lt;/button&gt;
+      &lt;/form&gt;
+
+      &lt;div&gt;
+        &lt;h3 className=&quot;text-white font-semibold mb-2&quot;&gt;Profile Photo&lt;/h3&gt;
+        &lt;input
+          type=&quot;file&quot;
+          accept=&quot;image/*&quot;
+          onChange={e =&gt; setPhotoFile(e.target.files[0])}
+          className=&quot;text-gray-300 mb-2&quot;
+        /&gt;
+        &lt;button
+          onClick={handlePhotoUpload}
+          className=&quot;bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700&quot;
+        &gt;
+          Upload Photo
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<h3>Logout button</h3>
+<pre><code class="language-jsx">function logout() {
+  localStorage.removeItem(&#39;adminToken&#39;);
+  window.location.href = &#39;/admin/login&#39;;
+}
+
+// In your JSX:
+&lt;button onClick={logout} className=&quot;text-red-400 hover:text-red-300&quot;&gt;
+  Logout
+&lt;/button&gt;
+</code></pre>
+<hr>
+<h2>Chapter 13: Deploying to the Internet</h2>
+<h3>Step 1 — Push your code to GitHub</h3>
+<pre><code class="language-bash"># From the project root
+git add .
+git commit -m &quot;Initial portfolio website&quot;
+git branch -M main
+git remote add origin https://github.com/yourusername/Portifolio.git
+git push -u origin main
+</code></pre>
+<h3>Step 2 — Deploy the backend on Render</h3>
+<ol>
+<li>Go to <strong>render.com</strong> and sign in</li>
+<li>Click <strong>New</strong> → <strong>Web Service</strong></li>
+<li>Click <strong>Connect GitHub</strong> and select your repository</li>
+<li>Configure:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Name</strong></td>
+<td>Portifolio</td>
+</tr>
+<tr>
+<td><strong>Root Directory</strong></td>
+<td><code>server</code></td>
+</tr>
+<tr>
+<td><strong>Runtime</strong></td>
+<td>Node</td>
+</tr>
+<tr>
+<td><strong>Build Command</strong></td>
+<td><code>npm install</code></td>
+</tr>
+<tr>
+<td><strong>Start Command</strong></td>
+<td><code>node index.js</code></td>
+</tr>
+<tr>
+<td><strong>Instance Type</strong></td>
+<td>Free</td>
+</tr>
+</tbody></table>
+<ol start="5">
+<li>Scroll down to <strong>Environment Variables</strong></li>
+<li>Add ALL variables from your <code>server/.env</code>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>KEY</th>
+<th>VALUE</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MONGODB_URI</code></td>
+<td>your full MongoDB connection string</td>
+</tr>
+<tr>
+<td><code>JWT_SECRET</code></td>
+<td>your secret string</td>
+</tr>
+<tr>
+<td><code>ADMIN_PASSWORD</code></td>
+<td>your chosen password</td>
+</tr>
+<tr>
+<td><code>CLOUDINARY_CLOUD_NAME</code></td>
+<td>from Cloudinary dashboard</td>
+</tr>
+<tr>
+<td><code>CLOUDINARY_API_KEY</code></td>
+<td>from Cloudinary dashboard</td>
+</tr>
+<tr>
+<td><code>CLOUDINARY_API_SECRET</code></td>
+<td>from Cloudinary dashboard</td>
+</tr>
+</tbody></table>
+<ol start="7">
+<li>Click <strong>Create Web Service</strong></li>
+<li>Wait 2-5 minutes for the first deploy</li>
+</ol>
+<blockquote>
+<p>Your server URL will be: <code>https://portifolio-xxxx.onrender.com</code></p>
+</blockquote>
+<h3>Step 3 — Update the frontend to use the Render URL</h3>
+<p>In your frontend <code>.env</code> file:</p>
+<pre><code>VITE_API_URL=https://portifolio-xxxx.onrender.com/api
+</code></pre>
+<h3>Step 4 — Build and deploy the frontend</h3>
+<p>You can deploy the frontend on <strong>Vercel</strong> (free):</p>
+<ol>
+<li>Run <code>npm run build</code> to create the production build</li>
+<li>Go to <strong>vercel.com</strong></li>
+<li>Import your GitHub repository</li>
+<li>Set the <strong>Root Directory</strong> to the frontend folder (or root if it&#39;s separate)</li>
+<li>Add <code>VITE_API_URL</code> as an environment variable</li>
+<li>Click <strong>Deploy</strong></li>
+</ol>
+<h3>After deploying — checklist</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Visit <code>https://your-render-url.onrender.com/api/health</code> — should return <code>{&quot;status&quot;:&quot;ok&quot;}</code></li>
+<li><input disabled="" type="checkbox"> Visit your portfolio URL — should load with content</li>
+<li><input disabled="" type="checkbox"> Try logging into the admin panel</li>
+<li><input disabled="" type="checkbox"> Try uploading a photo — should appear immediately</li>
+<li><input disabled="" type="checkbox"> Try editing hero text — should update on the public page</li>
+</ul>
+<hr>
+<h2>Chapter 14: Common Errors and How to Fix Them</h2>
+<h3>Error: &quot;Exited with status 1&quot; on Render</h3>
+<p><strong>What it means:</strong> The server crashed on startup.</p>
+<p><strong>Most common causes:</strong></p>
+<ol>
+<li><code>MONGODB_URI</code> is not set in Render environment variables</li>
+<li>MongoDB password is wrong</li>
+</ol>
+<p><strong>How to check:</strong> Click on your Render service → <strong>Logs</strong> → read the exact error message.</p>
+<p><strong>Fix:</strong> Go to Render → Environment → make sure all 6 variables are set correctly.</p>
+<hr>
+<h3>Error: &quot;Could not connect to any servers in MongoDB Atlas&quot;</h3>
+<p><strong>What it means:</strong> MongoDB Atlas is blocking the connection by IP.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Go to MongoDB Atlas</li>
+<li>Click <strong>Database &amp; Network Access</strong></li>
+<li>Click <strong>Network Access</strong> tab</li>
+<li>Click <strong>Add IP Address</strong></li>
+<li>Type <code>0.0.0.0/0</code></li>
+<li>Click <strong>Confirm</strong></li>
+<li>Wait 1-2 minutes, then redeploy on Render</li>
+</ol>
+<hr>
+<h3>Error: &quot;bad auth: authentication failed&quot;</h3>
+<p><strong>What it means:</strong> The username or password in <code>MONGODB_URI</code> is wrong.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Go to MongoDB Atlas → <strong>Database Users</strong></li>
+<li>Click <strong>Edit</strong> on your user</li>
+<li>Click <strong>Edit Password</strong> and set a new simple password (e.g., <code>MyPass2026</code>)</li>
+<li>Go to Render → Environment → update <code>MONGODB_URI</code> with the new password</li>
+</ol>
+<hr>
+<h3>Error: &quot;Token is not valid&quot;</h3>
+<p><strong>What it means:</strong> Your login token has expired or the <code>JWT_SECRET</code> changed.</p>
+<p><strong>Fix:</strong> Simply log out of the admin panel and log back in. A fresh token will be created.</p>
+<hr>
+<h3>Error: &quot;Failed to upload photo&quot;</h3>
+<p><strong>What it means:</strong> Cloudinary credentials are not set on Render, or are incorrect.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Go to Render → Environment</li>
+<li>Verify these 3 keys exist with correct values:<ul>
+<li><code>CLOUDINARY_CLOUD_NAME</code></li>
+<li><code>CLOUDINARY_API_KEY</code></li>
+<li><code>CLOUDINARY_API_SECRET</code></li>
+</ul>
+</li>
+<li>Save and redeploy</li>
+</ol>
+<hr>
+<h3>Error: &quot;CORS error&quot; in browser console</h3>
+<p><strong>What it means:</strong> The backend is not allowing requests from your frontend domain.</p>
+<p><strong>Fix:</strong> Update <code>server/index.js</code>:</p>
+<pre><code class="language-javascript">app.use(cors({
+  origin: [
+    &#39;http://localhost:5173&#39;,
+    &#39;https://your-portfolio.vercel.app&#39;
+  ]
+}));
+</code></pre>
+<p>Or allow all origins during development:</p>
+<pre><code class="language-javascript">app.use(cors()); // Allows all origins
+</code></pre>
+<hr>
+<h3>Error: Images disappear after Render restarts</h3>
+<p><strong>What it means:</strong> You are saving images to local disk instead of Cloudinary.</p>
+<p><strong>Fix:</strong> Make sure you are using the <code>{ upload }</code> from <code>../cloudinary</code> in all routes, not <code>multer.diskStorage</code>. See Chapter 10.</p>
+<hr>
+<h3>Page shows old content after updating</h3>
+<p><strong>Fix:</strong> Hard refresh: press <code>Ctrl + Shift + R</code> (Windows) or <code>Cmd + Shift + R</code> (Mac).</p>
+<hr>
+<h3>The free Render server is slow to respond</h3>
+<p><strong>What it means:</strong> Render&#39;s free tier spins down the server after 15 minutes of no traffic. The first request after inactivity takes 30-60 seconds to &quot;wake up&quot; the server.</p>
+<p><strong>Fix:</strong> This is normal on the free tier. Paid tiers keep the server always running. For now, just wait for the first request to load — subsequent requests are fast.</p>
+<hr>
+<h2>Final Project Structure</h2>
+<pre><code>Portifolio/
+├── .gitignore                  ← Protects .env and node_modules
+│
+├── server/                     ← Backend
+│   ├── models/
+│   │   ├── Content.js
+│   │   ├── Project.js
+│   │   ├── Experience.js
+│   │   └── Message.js
+│   ├── routes/
+│   │   ├── auth.js
+│   │   ├── content.js
+│   │   ├── projects.js
+│   │   ├── experiences.js
+│   │   └── contact.js
+│   ├── middleware/
+│   │   └── auth.js
+│   ├── cloudinary.js
+│   ├── index.js
+│   ├── package.json
+│   └── .env                    ← NEVER commit this to GitHub
+│
+└── src/                        ← Frontend (React)
+    ├── pages/
+    │   ├── Portfolio.jsx
+    │   ├── Admin.jsx
+    │   └── Login.jsx
+    ├── components/
+    │   ├── Hero.jsx
+    │   ├── About.jsx
+    │   ├── Skills.jsx
+    │   ├── Projects.jsx
+    │   ├── Experience.jsx
+    │   └── Contact.jsx
+    ├── api.js
+    ├── App.jsx
+    └── main.jsx
+</code></pre>
+<hr>
+<h2>Summary</h2>
+<p>You have learned how to build a complete full-stack portfolio website:</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Technology</th>
+<th>Where it runs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>User interface</td>
+<td>React + Tailwind CSS</td>
+<td>Browser</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>React Router</td>
+<td>Browser</td>
+</tr>
+<tr>
+<td>API requests</td>
+<td>Axios</td>
+<td>Browser</td>
+</tr>
+<tr>
+<td>Web server</td>
+<td>Node.js + Express</td>
+<td>Render (cloud)</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>MongoDB Atlas</td>
+<td>Cloud</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>JWT tokens</td>
+<td>Server + Browser</td>
+</tr>
+<tr>
+<td>Image storage</td>
+<td>Cloudinary</td>
+<td>Cloud</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Render + Vercel</td>
+<td>Cloud</td>
+</tr>
+</tbody></table>
+<p>Every time you want to update your portfolio content — just log into the admin panel and change it. No code needed.</p>
+
+
+</body>
+</html>
